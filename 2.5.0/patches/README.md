@@ -86,6 +86,7 @@ against the sha256 the tree already pins.
 | Tarball | Why the tree's URL fails | Seeded from |
 | --- | --- | --- |
 | ~85 CPAN modules | `www.cpan.org/modules/by-module/` only serves each distribution's *current* release, so every pinned older version 404s | MetaCPAN release index, BackPAN for deleted releases |
+| `monitoring-plugins-2.4.0` | `www.monitoring-plugins.org` is the only public URL and was unreachable on 2026-12-30 | Alpine distfiles |
 | `jaeger-2.18.0-linux-arm64` | the URL works; seeded only because patch `0010` has to pin the sha256 anyway and it saves 59 MB per cold build | GitHub release |
 
 ## Things the tarball omits (restored by build.sh, not patched)

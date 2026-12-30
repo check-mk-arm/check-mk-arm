@@ -58,7 +58,10 @@ DONOR_URL="https://download.checkmk.com/checkmk/${VERSION}/check-mk-${DONOR_EDIT
 #    sha256 anyway, so seeding it costs nothing and saves 59 MB per cold build.
 #    (2.5 repointed heirloom-mailx at anduin.linuxfromscratch.org, which works,
 #    so unlike 2.3/2.4 it needs no seed.)
+#  * monitoring-plugins.org is the only public URL for its tarball and was
+#    unreachable on 2026-12-30; Alpine mirrors the identical file.
 EXTRA_SEEDS=(
+	"monitoring-plugins-2.4.0.tar.gz|e5dfd4ad8fde0a40da50aab3aff6d9a27020b8f283e332bc4da6ef9914f4028c|https://distfiles.alpinelinux.org/distfiles/v3.22/monitoring-plugins-2.4.0.tar.gz"
 	"jaeger-2.18.0-linux-arm64.tar.gz|a4c245e1e928ce16e89ae995cecf6cda748d24a8fff6e7ca84758552563a04e5|https://github.com/jaegertracing/jaeger/releases/download/v2.18.0/jaeger-2.18.0-linux-arm64.tar.gz"
 )
 
