@@ -8,11 +8,11 @@
 # 2.5 moved the whole OMD build into Bazel — `omd/Makefile` and `omd/debian/rules`
 # are gone and the package comes out of a rules_pkg `pkg_deb` target.
 
-# What v2.5.0p11 demands of the host:
+# What v2.5.0p24 demands of the host:
 #   GCC_VERSION    := 14.2.0     native on trixie
 #   CLANG_VERSION  := 19         native on trixie
 #   .bazelversion  := 8.5.0      but .bazeliskrc pins aspect/2025.51.5
-#   PYTHON_VERSION := 3.13.14    hermetic, not from the distro
+#   PYTHON_VERSION := 3.13.18    hermetic, not from the distro
 #
 # Nothing about the build itself is baked in: no patches, no build script, no
 # ENTRYPOINT. Those are bind-mounted from the git worktree by run.sh so that

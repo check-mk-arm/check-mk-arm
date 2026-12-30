@@ -19,7 +19,7 @@ Both stopped at Checkmk 2.2.
 | `2.2.0/`  | 2.2.0p47| `debian:bookworm`     | inherited from upstream, minimally fixed to build in CI |
 | `2.3.0/`  | 2.3.0p49| `debian:bookworm-slim`| rewritten                               |
 | `2.4.0/`  | 2.4.0p35| `debian:trixie-slim`  | ported from `2.3.0/`                    |
-| `2.5.0/`  | 2.5.0p11| `debian:trixie-slim`  | re-derived — 2.5 builds the package with Bazel |
+| `2.5.0/`  | 2.5.0p24| `debian:trixie-slim`  | re-derived — 2.5 builds the package with Bazel |
 
 The distro is not a preference. Up to 2.4 `omd/omd.make` derived `DISTRO_CODE`
 from `/etc/debian_version`, so the base image alone decided the
@@ -36,8 +36,8 @@ trixie `libperl5.40`).
 Pro, Cloud became Ultimate. That changes the source tarball's name (and drops the
 `.cre` infix), the package name, and the `<version>.<edition>` directory the
 package installs into — so from 2.5 on the artifacts are
-`check-mk-community-2.5.0p11_0.trixie_arm64.deb` and
-`/opt/omd/versions/2.5.0p11.community`.
+`check-mk-community-2.5.0p24_0.trixie_arm64.deb` and
+`/opt/omd/versions/2.5.0p24.community`.
 
 ## AI usage
 
@@ -49,7 +49,7 @@ Creating the packages and builds was assisted by AI. Code / changes were manuall
 [`docker/`](docker/) wraps the package into a runnable image, published to GHCR:
 
 ```
-docker pull ghcr.io/<owner>/checkmk-community-arm:2.5.0p11
+docker pull ghcr.io/<owner>/checkmk-community-arm:2.5.0p24
 ```
 
 [`.github/workflows/docker-image.yml`](.github/workflows/docker-image.yml) is a
@@ -218,7 +218,7 @@ runs locally as well:
   per-minor, since the payload differs between releases: 2.3 ships prebuilt
   x86 `cmk-agent-ctl` and `mk-sql` in the source tarball, while 2.4 no longer
   does, so those two come out aarch64 there and the prebuilt robotmk binaries
-  take their place on the list. 2.5 has nine, having added `mk-oracle` and
+  take their place on the list. 2.5 has nine, having added `mk-oracle-v2` and
   robotmk's `micromamba`, and putting `cmk-agent-ctl` and `mk-sql` back because
   they are lifted from the donor rather than built. A minor without a curated
   list is held only to the `agents/`-path rule and has what it found recorded in

@@ -1,6 +1,7 @@
 # Applied in this order by lib/build-common.sh::apply_patches.
 # 0001-0099  aarch64 architecture fixes  (offerable upstream to Checkmk)
 # 0100-0199  reachability of downloads   (Checkmk-internal mirrors)
+# 0200-0299  payloads lifted from the official package instead of built
 # 0300-0399  building from the release tarball rather than a git checkout
 0001-python-sysconfigdata-aarch64.patch
 0002-cc-toolchain-aarch64.patch
@@ -15,4 +16,6 @@
 0011-nagios-build-triplet.patch
 0012-pnp4nagios-build-triplet.patch
 0013-rust-crates-aarch64-platform.patch
+0200-mk-oracle-linux-prebuilt.patch
+0201-windows-python-cab-prebuilt.patch
 0300-workspace-status-from-tarball.patch

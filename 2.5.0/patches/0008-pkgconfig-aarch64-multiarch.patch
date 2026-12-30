@@ -97,8 +97,8 @@
          ]),
          "ORIGIN_VAR": "\\\\$$\\$$ORIGIN",
      },
---- bazel/thirdparty/modules/libgsf/1.14.44.cmk.4/overlay/BUILD.bazel
-+++ bazel/thirdparty/modules/libgsf/1.14.44.cmk.4/overlay/BUILD.bazel
+--- bazel/thirdparty/modules/libgsf/1.14.44.cmk.5/overlay/BUILD.bazel
++++ bazel/thirdparty/modules/libgsf/1.14.44.cmk.5/overlay/BUILD.bazel
 @@ -62,7 +62,7 @@
          "PKG_CONFIG_PATH": ":".join([
              "/usr/lib/pkgconfig",
@@ -119,8 +119,8 @@
          ]),
      },
      lib_source = ":all_srcs",
---- bazel/thirdparty/modules/msitools/0.94.cmk.8/overlay/BUILD.bazel
-+++ bazel/thirdparty/modules/msitools/0.94.cmk.8/overlay/BUILD.bazel
+--- bazel/thirdparty/modules/msitools/0.94.cmk.9/overlay/BUILD.bazel
++++ bazel/thirdparty/modules/msitools/0.94.cmk.9/overlay/BUILD.bazel
 @@ -37,7 +37,7 @@
          "PKG_CONFIG_PATH": ":".join([
              "/usr/lib/pkgconfig",
@@ -152,17 +152,17 @@
          ]),
      },
      lib_source = ":all_srcs",
---- bazel/thirdparty/modules/libgsf/1.14.44.cmk.4/source.json
-+++ bazel/thirdparty/modules/libgsf/1.14.44.cmk.4/source.json
+--- bazel/thirdparty/modules/libgsf/1.14.44.cmk.5/source.json
++++ bazel/thirdparty/modules/libgsf/1.14.44.cmk.5/source.json
 @@ -3,7 +3,7 @@
    "strip_prefix": "libgsf-1.14.44",
    "url": "https://ftp.osuosl.org/pub/blfs/conglomeration/libgsf/libgsf-1.14.44.tar.xz",
    "overlay": {
 -    "BUILD.bazel": "sha256-kFkuYNKKudt3UeJSNdT26JfQKTkcwJglS6W0RaeLFDc=",
 +    "BUILD.bazel": "sha256-78CRV3vuQqzrbE23GgnTgnB0cj8sq4HyBf8aUOjgEx8=",
-     "MODULE.bazel": "sha256-ir6Jyc83r/4zpa0yDOM+btGJLP3bve71rcjE5fF7Za4="
-   }
- }
+     "MODULE.bazel": "sha256-P/MMtBazMQny3wsKEn2n0thxBZ/50AGSGCdUUpJoZrE="
+   },
+   "patches": {
 --- bazel/thirdparty/modules/mod_fcgid/2.3.9.cmk.2/source.json
 +++ bazel/thirdparty/modules/mod_fcgid/2.3.9.cmk.2/source.json
 @@ -3,7 +3,7 @@
@@ -174,15 +174,15 @@
      "MODULE.bazel": "sha256-+E9m3HE5UiYNz/AXEW7iS/ddKxWEZNyLlFaG7pQ5lJo="
    },
    "patches": {
---- bazel/thirdparty/modules/msitools/0.94.cmk.8/source.json
-+++ bazel/thirdparty/modules/msitools/0.94.cmk.8/source.json
+--- bazel/thirdparty/modules/msitools/0.94.cmk.9/source.json
++++ bazel/thirdparty/modules/msitools/0.94.cmk.9/source.json
 @@ -3,7 +3,7 @@
    "strip_prefix": "msitools-0.94",
    "url": "http://ftp.gnome.org/pub/GNOME/sources/msitools/0.94/msitools-0.94.tar.xz",
    "overlay": {
 -    "BUILD.bazel": "sha256-Dm5WH5GUQV5G6SNVXisdcCmzrwimsEnMuu8q4JBRfIA=",
 +    "BUILD.bazel": "sha256-QK5n/WPJOjK9oQ4ndFbf9jEmUAgAF3gQePf4bGevfZ4=",
-     "MODULE.bazel": "sha256-/VI12unjLkqHMxgDTGVGYz/SkiDtY6Mle9I4r2PJ+XA="
+     "MODULE.bazel": "sha256-x0ZTt/WMbPvvAfLtKQo+B+lqx4tXJsBUiNh07mW2LEs="
    },
    "patches": {
 --- bazel/thirdparty/modules/nagios/3.5.1.cmk.2/source.json

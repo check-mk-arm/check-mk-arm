@@ -1,7 +1,7 @@
 --- bazel/module/py.MODULE.bazel
 +++ bazel/module/py.MODULE.bazel
 @@ -7,6 +7,23 @@
-         "https://github.com/astral-sh/python-build-standalone/releases/download/20260610/cpython-3.13.14+20260610-x86_64-unknown-linux-gnu-install_only.tar.gz",
+         "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.13.18+20261026-x86_64-unknown-linux-gnu-install_only.tar.gz",
      ],
  )
 +
@@ -15,10 +15,10 @@
 +# Pythons, but the extension evaluates them regardless of the target being built.
 +python.single_version_platform_override(
 +    platform = "aarch64-unknown-linux-gnu",
-+    python_version = "3.13.14",
-+    sha256 = "fe5b366ecf26fe565113b195a03ea18d7030f2dab691c0bed41cf19318100be2",
++    python_version = "3.13.18",
++    sha256 = "b48451865bde9a39e2f3e71d7fdcbf1f32615f50f24d78dc50d04ede6501cf81",
 +    urls = [
-+        "https://github.com/astral-sh/python-build-standalone/releases/download/20260610/cpython-3.13.14+20260610-aarch64-unknown-linux-gnu-install_only.tar.gz",
++        "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.13.18+20261026-aarch64-unknown-linux-gnu-install_only.tar.gz",
 +    ],
 +)
  python.defaults(python_version = "3.13")

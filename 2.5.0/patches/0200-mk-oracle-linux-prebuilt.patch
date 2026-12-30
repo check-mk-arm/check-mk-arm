@@ -1,0 +1,22 @@
+--- omd/packages/mk-oracle/BUILD
++++ omd/packages/mk-oracle/BUILD
+@@ -22,14 +22,15 @@
+     tags = ["manual"],
+ )
+ 
+-# Built hermetically against the glibc of the gcc_toolchain sysroot, so
+-# unlike the other platforms it is never fetched.
++# arm64: //packages/mk-oracle only builds for the hermetic x86_64 platform, whose
++# toolchain does not run on this host. The plug-in is a payload for monitored
++# x86_64 hosts, so it is taken prebuilt from the official package instead.
+ pkg_files(
+     name = "mk-oracle_linux_pkg",
+-    srcs = ["//packages/mk-oracle"],
++    srcs = [":mk-oracle.linux"],
+     attributes = pkg_attributes(mode = "0755"),
+     prefix = "lib/python3/cmk/plugins/oracle/agents",
+-    renames = {"//packages/mk-oracle": "mk-oracle-v2"},
++    renames = {":mk-oracle.linux": "mk-oracle-v2"},
+     tags = ["manual"],
+ )
+ 

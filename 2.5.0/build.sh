@@ -31,7 +31,7 @@ RECIPE=/opt/build-mk/recipe
 PATCHDIR="$RECIPE/patches"
 source /opt/build-mk/lib/build-common.sh
 
-VERSION="${CMK_VERSION:-2.5.0p11}"
+VERSION="${CMK_VERSION:-2.5.0p24}"
 EDITION=community
 SRC="$BUILD_ROOT/check-mk-${EDITION}-${VERSION}"
 STATE="$BUILD_ROOT/state"
@@ -54,15 +54,11 @@ DONOR_URL="https://download.checkmk.com/checkmk/${VERSION}/check-mk-${DONOR_EDIT
 # where Bazel matches them by name and sha256 before attempting any download.
 # Format: filename|sha256|url   (sha256 must match the pin in the tree)
 #
-#  * patch-2.7.6 is fetched from ftpmirror.gnu.org, a redirector that regularly
-#    lands on a broken mirror ("GET returned 502 Bad Gateway"); ftp.gnu.org is
-#    stable. Pinned in bazel/thirdparty/modules/patch/2.7.6.cmk.1/source.json.
 #  * jaeger's arm64 release asset — the URL works, but patch 0010 has to pin its
 #    sha256 anyway, so seeding it costs nothing and saves 59 MB per cold build.
 #    (2.5 repointed heirloom-mailx at anduin.linuxfromscratch.org, which works,
 #    so unlike 2.3/2.4 it needs no seed.)
 EXTRA_SEEDS=(
-	"patch-2.7.6.tar.gz|8cf86e00ad3aaa6d26aca30640e86b0e3e1f395ed99f189b06d4c9f74bc58a4e|https://ftp.gnu.org/gnu/patch/patch-2.7.6.tar.gz"
 	"jaeger-2.18.0-linux-arm64.tar.gz|a4c245e1e928ce16e89ae995cecf6cda748d24a8fff6e7ca84758552563a04e5|https://github.com/jaegertracing/jaeger/releases/download/v2.18.0/jaeger-2.18.0-linux-arm64.tar.gz"
 )
 
@@ -72,7 +68,7 @@ EXTRA_SEEDS=(
 # them are load-bearing and are restored verbatim from files/; the rest are
 # lint/editor config. See restore_tarball_omissions().
 #
-# files/* are byte-for-byte copies from the v2.5.0p11 tag. Do not hand-write
+# files/* are byte-for-byte copies from the v2.5.0p24 tag. Do not hand-write
 # them: .bazeliskrc needs its BAZELISK_BASE_URL line as well as
 # USE_BAZEL_VERSION, or bazelisk reads "aspect/2025.51.5" as a fork on
 # github.com/aspect/bazel and 404s.
@@ -125,16 +121,19 @@ do_seed_distdir() {
 # 2.5 moved the list out of omd/packages/perl-modules into the local Bazel
 # registry under bazel/thirdparty; the dict format is unchanged.
 do_seed_perl_modules() {
-	python3 /opt/build-mk/lib/seed-perl-modules.py \
-		"$SRC/bazel/thirdparty/modules/perl-modules/0.0.1.cmk.5/src/extensions.bzl" \
-		"$DISTDIR"
+	# The module version (0.0.1.cmk.N) is bumped between patch levels, so it is
+	# matched rather than spelled out.
+	local lists=("$SRC"/bazel/thirdparty/modules/perl-modules/*/src/extensions.bzl)
+	[ "${#lists[@]}" = 1 ] && [ -f "${lists[0]}" ] ||
+		die "expected exactly one perl-modules extensions.bzl, found: ${lists[*]}"
+	python3 /opt/build-mk/lib/seed-perl-modules.py "${lists[0]}" "$DISTDIR"
 }
 
 do_patch() {
 	apply_patches "$SRC" "$PATCHDIR"
 }
 
-# Three sets of prebuilt agent payloads that the release tarball does not carry
+# Four sets of prebuilt agent payloads that the release tarball does not carry
 # and that cannot be produced here:
 #
 #   * agents/windows/* — the Windows agent is built on a Windows node. The
@@ -158,7 +157,11 @@ do_patch() {
 #     them here is not an option either — agents/Makefile would fill them with
 #     the aarch64 payload while still calling them _all/noarch.
 #
-# All three are architecture-independent from this package's point of view: they
+#   * omd/packages/mk-oracle/mk-oracle.linux — the x86-64 Oracle plug-in. Up to
+#     2.5.0p17 the tarball shipped it prebuilt; since then upstream builds it
+#     with a hermetic x86-64 toolchain. Patch 0200 packages this file instead.
+#
+# All four are architecture-independent from this package's point of view: they
 # are shipped for deployment to other hosts and never run on the server.
 do_donor_artifacts() {
 	local work="$BUILD_ROOT/tmp/donor"
@@ -188,6 +191,10 @@ do_donor_artifacts() {
 			die "the donor package has no $p — the x86-64 Linux agent packages cannot be lifted"
 		cp -a "$share/$p" "$SRC/agents/$p"
 	done
+
+	local oracle="$work/opt/omd/versions/${VERSION}.${DONOR_EDITION}/lib/python3/cmk/plugins/oracle/agents/mk-oracle-v2"
+	[ -s "$oracle" ] || die "the donor package has no mk-oracle-v2"
+	cp -a "$oracle" "$SRC/omd/packages/mk-oracle/mk-oracle.linux"
 
 	local f
 	for f in check_mk_agent.msi python-3.cab windows_files_hashes.txt \
@@ -262,7 +269,7 @@ do_collect() {
 # ------------------------------------------------------------------ setup ---
 
 # Put back the files the release tarball drops but the build needs. These are
-# not patches — each is a verbatim copy of the file in the v2.5.0p11 tag.
+# not patches — each is a verbatim copy of the file in the v2.5.0p24 tag.
 #
 # Without .bazelversion/.bazeliskrc bazelisk installs the newest Bazel, and
 # without .bazelrc the build loses --@cmk//distro (every omd package then fails

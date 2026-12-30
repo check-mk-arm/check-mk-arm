@@ -20,7 +20,7 @@
 
 set -Eeuo pipefail
 
-VERSION="${CMK_VERSION:-2.5.0p11}"
+VERSION="${CMK_VERSION:-2.5.0p24}"
 MINOR="${VERSION%%p*}"
 
 case "$MINOR" in

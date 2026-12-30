@@ -1,5 +1,5 @@
---- bazel/thirdparty/modules/perl-modules/0.0.1.cmk.5/src/lib/BuildHelper.pm
-+++ bazel/thirdparty/modules/perl-modules/0.0.1.cmk.5/src/lib/BuildHelper.pm
+--- bazel/thirdparty/modules/perl-modules/0.0.1.cmk.6/src/lib/BuildHelper.pm
++++ bazel/thirdparty/modules/perl-modules/0.0.1.cmk.6/src/lib/BuildHelper.pm
 @@ -645,7 +645,7 @@
      if($file =~ m/\.zip$/gmx) {
          cmd("unzip $file");

@@ -20,9 +20,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Checkmk version, e.g. 2.5.0p11"
+        description: "Checkmk version, e.g. 2.5.0p24"
         required: true
-        default: "2.5.0p11"
+        default: "2.5.0p24"
       release:
         description: "Release the package if the build passes"
         type: choice
@@ -52,7 +52,7 @@ jobs:
       version: ${{ steps.resolve.outputs.version }}
     env:
       # Used when nothing else supplies a version, i.e. a push to ci/**.
-      DEFAULT_VERSION: "2.5.0p11"
+      DEFAULT_VERSION: "2.5.0p24"
       # The runner has 16 GB against the build box's 23 GB. Peak measured RSS is
       # 5.3 GiB, so this is headroom, not a budget.
       MEMORY: 13g

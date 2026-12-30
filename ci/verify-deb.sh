@@ -15,7 +15,7 @@
 
 set -Eeuo pipefail
 
-VERSION="${CMK_VERSION:-2.5.0p11}"
+VERSION="${CMK_VERSION:-2.5.0p24}"
 MINOR="${VERSION%%p*}"
 
 # 2.5 renamed the Raw edition to "community", which changes the package name and
@@ -67,8 +67,9 @@ case "$MINOR" in
 	)
 	;;
 2.5.0)
-	# Four changes from 2.4. mk-oracle arrived as a prebuilt binary shipped
-	# in the tarball (Linux and Solaris builds, both x86-64), robotmk gained
+	# Four changes from 2.4. mk-oracle-v2 arrived (Linux and Solaris builds,
+	# both x86-64; the Solaris one is prebuilt in the tarball, the Linux one is
+	# lifted from the donor like the agent controller below), robotmk gained
 	# micromamba, and cmk-agent-ctl and mk-sql are back on the list because
 	# 2.5 no longer builds them here at all: they are musl payloads for
 	# monitored hosts, lifted from the donor package by build.sh's
@@ -76,8 +77,8 @@ case "$MINOR" in
 	# shipping in 2.5 (werk #19275) comes from the same place and is
 	# correctly absent from this list.
 	EXPECTED_X86=(
-		lib/python3/cmk/plugins/oracle/agents/mk-oracle
-		lib/python3/cmk/plugins/oracle/agents/mk-oracle.solaris
+		lib/python3/cmk/plugins/oracle/agents/mk-oracle-v2
+		lib/python3/cmk/plugins/oracle/agents/mk-oracle-v2.solaris
 		share/check_mk/agents/linux/cmk-agent-ctl
 		share/check_mk/agents/linux/mk-sql
 		share/check_mk/agents/plugins/robotmk_agent_plugin

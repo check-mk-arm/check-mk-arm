@@ -2,8 +2,14 @@
 common --registry="file:///%workspace%/bazel/thirdparty"
 common --registry=https://bcr.bazel.build
 
-# Add git hash to workspace status
-build --workspace_status_command=bazel/tools/workspace_status.sh
+# Add git hash to workspace status. Not on Windows: Bazel runs it through cmd.exe there,
+# which hands the .sh to the shell file association. In the non-interactive session of
+# the Jenkins agent that leaves an unanswerable "How do you want to open this file?"
+# dialog (OpenWith.exe) behind per build, until the desktop heap is exhausted. The script
+# never produced output there. Platform configs are expanded among the 'common' options,
+# so a plain 'build' line here would override a 'build:windows' reset.
+build:linux --workspace_status_command=bazel/tools/workspace_status.sh
+build:macos --workspace_status_command=bazel/tools/workspace_status.sh
 
 # Add mirrors for certain download URLs
 common --downloader_config=bazel_downloader.cfg
@@ -11,6 +17,13 @@ common --downloader_config=bazel_downloader.cfg
 # enable a local disk cache: this is especially relevant for local builds without an enabled bazel-remote
 common:linux --disk_cache=~/.cache/bazel_disk_cache/
 common:linux --experimental_disk_cache_gc_max_size=100G
+
+# Share fetched external repos across workspaces instead of extracting a private copy into every
+# output base.  Bazel 8 ships this disabled (the flag defaults to the empty string); Bazel 9 enables
+# it by default, at which point this can go. Entries unused for --repo_contents_cache_gc_max_age
+# (default 14d) are collected, so external/ stops growing without bound. CI moves it onto the node's
+# shared mount in /etc/ci.bazelrc.
+common:linux --repo_contents_cache=~/.cache/bazel/repo_contents_cache
 
 # WORKSPACE support is fully removed; everything is defined via Bzlmod (MODULE.bazel)
 common --noenable_workspace
@@ -87,8 +100,6 @@ common:ci --//bazel/toolchains/cc/gcc/local:gcc_path=opt
 # the onwards set jobs and CPU limits shall be aligned with the k8s pod limits
 common:ci --jobs=6
 common:ci --loading_phase_threads=4
-# setting local_test_jobs to a value higher than specified at job has no effect
-common:ci --local_test_jobs=6
 common:ci --local_resources=cpu=6
 common:ci --worker_max_instances=6
 common:ci --local_resources=memory=HOST_RAM*.67
@@ -105,6 +116,17 @@ common:ci --@cmk//distro=UNSET
 # See bazel/cmk/optimize and bazel/cmk/strip.
 common:ci --@cmk//optimize=True
 common:ci --@cmk//strip=True
+
+# Install the venvs through the Nexus PyPI proxy, see //:pypi_proxy.
+common:ci --//:pypi_proxy
+
+# Fetch the Bazel-managed Python wheels through the Nexus PyPI proxy, see pip.parse
+# in bazel/module/py.MODULE.bazel.
+common:ci --repo_env=PIP_INDEX_URL=https://artifacts.lan.tribe29.com/repository/pypi-proxy/simple
+
+# Build the OMD python3-modules from sdists downloaded through the Nexus PyPI proxy, see
+# //:pip_index_url.
+common:ci --//:pip_index_url=https://artifacts.lan.tribe29.com/repository/pypi-proxy/simple
 
 # For better performance - passes an argument `--skipLibCheck` to *every* spawn of tsc
 common --@aspect_rules_ts//ts:skipLibCheck=always
@@ -155,6 +177,12 @@ common:mypy --output_groups=mypy
 common:clippy --aspects=@rules_rust//rust:defs.bzl%rust_clippy_aspect
 common:clippy --output_groups=+clippy_checks
 common:clippy --@rules_rust//:clippy_flags=-Dwarnings
+
+# --config=test-vm, the Windows test VM (agents/wnx/test-vm)
+import %workspace%/bazel/rc/test-vm.rc
+# --config=qemu, the *-qemu test tiers
+import %workspace%/bazel/rc/qemu.rc
+import %workspace%/bazel/rc/qemu-remote.rc
 
 # Turn off automatic capturing of environmental stuff like PATH - those will be set explicitly
 # (see https://blog.aspect.build/bazelrc-flags)
